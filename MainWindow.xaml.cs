@@ -23,7 +23,7 @@ public sealed class GameEntry
     public string Arguments { get; set; } = "";
     public string WorkingDirectory { get; set; } = "";
     public string Platform { get; set; } = "PC";
-    public string Genre { get; set; } = "Não definido";
+    public string Genre { get; set; } = "";
     public string Developer { get; set; } = "";
     public string Description { get; set; } = "";
     public string CoverPath { get; set; } = "";
@@ -160,31 +160,41 @@ public partial class MainWindow : Window
         if (selectedId == null || !visibleGames.Any(g => g.Id == selectedId))
             selectedId = visibleGames.FirstOrDefault()?.Id;
         var selected = visibleGames.FirstOrDefault(g => g.Id == selectedId);
-        CountText.Text = $"{visibleGames.Count} EXIBIDOS  •  {library.Games.Count} NA BIBLIOTECA  •  {library.Games.Count(g => g.Favorite)} FAVORITOS";
-        CoverStrip.Children.Clear(); ModernGrid.Children.Clear();
+        int favoriteCount = library.Games.Count(g => g.Favorite);
+        CountText.Text = $"{visibleGames.Count} EXIBIDOS";
+        LibraryStats.Text = $"{library.Games.Count} JOGOS  •  {favoriteCount} FAVORITOS";
+        BandStats.Text = $"{visibleGames.Count} EXIBIDOS   •   {library.Games.Count} NA BIBLIOTECA   •   {favoriteCount} FAVORITOS";
+        CoverStrip.Children.Clear(); ModernGrid.Children.Clear(); FeaturedCoverHost.Child = null;
         if (selected == null)
         {
-            SelectedTitle.Text = visibleGames.Count == 0 ? "Sua biblioteca estÃ¡ vazia" : "Nenhum jogo encontrado";
-            SelectedMeta.Text = "Use ADICIONAR para cadastrar um jogo ou arraste um arquivo .exe para esta janela.";
+            SelectedTitle.Text = visibleGames.Count == 0 ? "Sua biblioteca está vazia" : "Nenhum jogo encontrado";
+            SelectedMeta.Text = "Use ADICIONAR JOGO para cadastrar um título ou arraste um executável para esta janela.";
+            FooterHint.Text = "AURORA  •  ADICIONE SEU PRIMEIRO JOGO";
             StatusText.Text = "Nenhum resultado";
             return;
         }
+        var featured = CreateCoverCard(selected, true);
+        featured.Width = 296; featured.Height = 436; featured.Margin = new Thickness(0);
+        FeaturedCoverHost.Child = featured;
         int center = visibleGames.FindIndex(g => g.Id == selectedId);
-        int start = Math.Max(0, Math.Min(center - 4, visibleGames.Count - 9));
-        int end = Math.Min(visibleGames.Count, start + 9);
-        for (int i = start; i < end; i++) CoverStrip.Children.Add(CreateCoverCard(visibleGames[i], i == center));
+        for (int i = 0; i < visibleGames.Count; i++)
+        {
+            if (i == center) continue;
+            CoverStrip.Children.Add(CreateCoverCard(visibleGames[i], false));
+        }
         foreach (var game in visibleGames) ModernGrid.Children.Add(CreateModernCard(game));
         SelectedTitle.Text = selected.Name;
-        SelectedMeta.Text = $"{selected.Platform}  •  {selected.Genre}  •  {(selected.Favorite ? "★ FAVORITO" : " ") }";
+        string genre = string.IsNullOrWhiteSpace(selected.Genre) || selected.Genre.Equals("Não definido", StringComparison.OrdinalIgnoreCase) ? "" : "  •  " + selected.Genre;
+        SelectedMeta.Text = selected.Platform + genre + (selected.Favorite ? "  •  ★ FAVORITO" : "");
+        FooterHint.Text = selected.Installed ? "AURORA  •  PRONTO PARA JOGAR" : "AURORA  •  NÃO INSTALADO";
         StatusText.Text = selected.Installed ? "Pronto para iniciar" : "Marcado como não instalado";
     }
-
     private Border CreateCoverCard(GameEntry game, bool active)
     {
         int accent = Math.Abs(game.Name.GetHashCode()) % paletteA.Length;
         var card = new Border
         {
-            Width = active ? 190 : 142, Height = active ? 285 : 215,
+            Width = active ? 296 : 138, Height = active ? 436 : 202,
             Margin = new Thickness(active ? 9 : 6, 0, active ? 9 : 6, 0),
             CornerRadius = new CornerRadius(5),
             BorderThickness = new Thickness(active ? 3 : 1),
@@ -201,8 +211,8 @@ public partial class MainWindow : Window
         var shade = new System.Windows.Shapes.Rectangle { Fill = new LinearGradientBrush(Color.FromArgb(0,0,0,0), Color.FromArgb(220,0,0,0), 90) };
         grid.Children.Add(shade);
         var labels = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(11) };
-        labels.Children.Add(new TextBlock { Text = game.Platform.ToUpperInvariant(), FontSize = 9, Foreground = Brushes.LightCyan, FontWeight = FontWeights.Bold });
-        labels.Children.Add(new TextBlock { Text = game.Name, FontSize = active ? 18 : 13, Foreground = Brushes.White, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, MaxHeight = 72 });
+        labels.Children.Add(new TextBlock { Text = game.Platform.ToUpperInvariant(), FontSize = 11, Foreground = Brushes.LightCyan, FontWeight = FontWeights.Bold });
+        labels.Children.Add(new TextBlock { Text = game.Name, FontSize = active ? 24 : 14, Foreground = Brushes.White, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, MaxHeight = 72 });
         if (game.Favorite) labels.Children.Add(new TextBlock { Text = "★ FAVORITO", FontSize = 9, Foreground = Brushes.Gold, Margin = new Thickness(0,4,0,0) });
         grid.Children.Add(labels);
         card.Child = grid;
@@ -416,7 +426,7 @@ public sealed class GameEditorWindow : Window
         var form = new StackPanel(); scroll.Content = form; root.Children.Add(scroll);
         form.Children.Add(new TextBlock { Text = "DADOS DO JOGO", FontSize = 21, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0,0,0,16) });
         AddField(form, "Nome", name); AddField(form, "ExecutÃ¡vel", exe, true); AddField(form, "Argumentos de inicializaÃ§Ã£o", args);
-        AddField(form, "Plataforma / loja", platform); AddField(form, "Gênero", genre); AddField(form, "Desenvolvedor", developer);
+        AddField(form, "Plataforma / loja", platform); AddField(form, "Gênero (opcional)", genre); AddField(form, "Desenvolvedor", developer);
         AddField(form, "Coleção", collection); AddField(form, "Caminho da capa", cover, true);
         AddField(form, "DescriÃ§Ã£o", description); form.Children.Add(favorite); form.Children.Add(installed);
         Content = root;
@@ -449,7 +459,7 @@ public sealed class GameEditorWindow : Window
         if (string.IsNullOrWhiteSpace(name.Text)) { MessageBox.Show(this, "Informe o nome do jogo."); return; }
         game.Name = name.Text.Trim(); game.Executable = exe.Text.Trim(); game.Arguments = args.Text.Trim();
         game.Platform = string.IsNullOrWhiteSpace(platform.Text) ? "PC" : platform.Text.Trim();
-        game.Genre = string.IsNullOrWhiteSpace(genre.Text) ? "Não definido" : genre.Text.Trim();
+        game.Genre = genre.Text.Trim();
         game.Developer = developer.Text.Trim(); game.Collection = string.IsNullOrWhiteSpace(collection.Text) ? "Todos" : collection.Text.Trim();
         game.Description = description.Text; game.CoverPath = cover.Text.Trim(); game.Favorite = favorite.IsChecked == true; game.Installed = installed.IsChecked == true;
         if (File.Exists(game.Executable) && string.IsNullOrWhiteSpace(game.WorkingDirectory)) game.WorkingDirectory = Path.GetDirectoryName(game.Executable) ?? "";

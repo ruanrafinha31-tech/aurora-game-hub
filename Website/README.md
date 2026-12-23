@@ -1,26 +1,38 @@
-# Aurora Game Hub — Site oficial
+# Aurora Game Hub — site oficial
 
 Site estático responsivo em HTML, CSS e JavaScript puro. Não precisa de Node.js nem de banco de dados.
 
 ## Pré-visualizar no Windows
-Abra index.html no navegador. Para simular hospedagem local:
-`py -m http.server 8080` dentro desta pasta e acesse http://localhost:8080.
 
-## Publicar grátis com GitHub Pages
-1. Crie um repositório público no GitHub e envie o conteúdo do projeto.
-2. Mantenha a pasta Website na raiz do repositório.
-3. Em Settings > Pages, selecione GitHub Actions como fonte.
-4. Envie a branch main. O workflow .github/workflows/pages.yml publica automaticamente a pasta Website.
-5. O endereço ficará no formato https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/.
+Abra `index.html` no navegador. Para simular a hospedagem:
 
-Também pode hospedar a pasta Website em Netlify ou Cloudflare Pages como site estático.
+```powershell
+py -m http.server 8080
+```
 
-## Atualizar o download
-Substitua Website/downloads/AuroraGameHub-Alpha-0.4-Windows-x64.zip pela nova publicação e atualize Website/release.json, o texto da versão e as notas da página.
+Acesse http://localhost:8080.
 
-## Observações
-- O site já contém o ZIP Alpha 0.4 na pasta downloads.
-- Não existe domínio próprio configurado nem publicação pública realizada automaticamente.
-- Para um domínio personalizado, registre o domínio e configure DNS no provedor escolhido.
-- Não adicione tokens, senhas ou credenciais ao repositório.
-- Atualize os avisos de versão e requisitos junto com cada release.
+## Publicação
+
+O site é publicado pelo GitHub Actions a partir da pasta `Website`, na branch `main`.
+
+Endereço: https://ruanrafinha31-tech.github.io/aurora-game-hub/
+
+## Arquivos principais
+
+- `index.html`: página inicial e link para o download atual.
+- `novidades.html`: histórico da versão Alpha 0.4.2.
+- `privacidade.html`: política de privacidade.
+- `404.html`: página amigável para endereços inexistentes.
+- `release.json`: metadados da versão publicada.
+- `sitemap.xml` e `robots.txt`: arquivos básicos para indexação.
+- `downloads/`: pacote Windows x64 e checksum SHA-256.
+
+## Atualizar uma versão
+
+1. Coloque o novo pacote em `Website/downloads/`.
+2. Atualize o link e a versão em `index.html` e `novidades.html`.
+3. Atualize `release.json` e `downloads/SHA256SUMS.txt`.
+4. Verifique todos os links locais antes de enviar para a branch `main`.
+
+Não adicione tokens, senhas ou credenciais ao repositório.

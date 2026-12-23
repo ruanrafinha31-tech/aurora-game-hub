@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ruanrafinha31-tech.github.io/aurora-game-hub/sitemap.xml
