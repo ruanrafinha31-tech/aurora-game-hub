@@ -23,7 +23,7 @@ public sealed class GameEntry
     public string Arguments { get; set; } = "";
     public string WorkingDirectory { get; set; } = "";
     public string Platform { get; set; } = "PC";
-    public string Genre { get; set; } = "NÃ£o definido";
+    public string Genre { get; set; } = "Não definido";
     public string Developer { get; set; } = "";
     public string Description { get; set; } = "";
     public string CoverPath { get; set; } = "";
@@ -104,7 +104,7 @@ public partial class MainWindow : Window
                 }
             }
         }
-        catch (Exception ex) { MessageBox.Show("NÃ£o foi possÃ­vel ler a biblioteca. Uma biblioteca vazia serÃ¡ aberta.\n" + ex.Message, "Aurora Game Hub"); library = new(); }
+        catch (Exception ex) { MessageBox.Show("Não foi possível ler a biblioteca. Uma biblioteca vazia serÃ¡ aberta.\n" + ex.Message, "Aurora Game Hub"); library = new(); }
     }
 
     private sealed class LegacyGame { public string Name { get; set; } = ""; public string Executable { get; set; } = ""; public string Platform { get; set; } = "PC"; public string Genre { get; set; } = ""; }
@@ -121,9 +121,9 @@ public partial class MainWindow : Window
         string search = SearchBox.Text.Trim();
         if (search.Length > 0) q = q.Where(g => g.Name.Contains(search, StringComparison.OrdinalIgnoreCase) || g.Platform.Contains(search, StringComparison.OrdinalIgnoreCase) || g.Genre.Contains(search, StringComparison.OrdinalIgnoreCase) || g.Developer.Contains(search, StringComparison.OrdinalIgnoreCase));
         string platform = (PlatformFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todas plataformas";
-        string genre = (GenreFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todos os gÃªneros";
+        string genre = (GenreFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todos os gêneros";
         if (platform != "Todas plataformas") q = q.Where(g => g.Platform.Equals(platform, StringComparison.OrdinalIgnoreCase));
-        if (genre != "Todos os gÃªneros") q = q.Where(g => g.Genre.Equals(genre, StringComparison.OrdinalIgnoreCase));
+        if (genre != "Todos os gêneros") q = q.Where(g => g.Genre.Equals(genre, StringComparison.OrdinalIgnoreCase));
         switch (SortBox.SelectedIndex)
         {
             case 1: q = q.OrderByDescending(g => g.Name); break;
@@ -137,10 +137,10 @@ public partial class MainWindow : Window
     private void RefreshFilters()
     {
         string oldPlatform = (PlatformFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todas plataformas";
-        string oldGenre = (GenreFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todos os gÃªneros";
+        string oldGenre = (GenreFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todos os gêneros";
         PlatformFilter.Items.Clear(); PlatformFilter.Items.Add(new ComboBoxItem { Content = "Todas plataformas" });
         foreach (var p in library.Games.Select(g => g.Platform).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().OrderBy(s => s)) PlatformFilter.Items.Add(new ComboBoxItem { Content = p });
-        GenreFilter.Items.Clear(); GenreFilter.Items.Add(new ComboBoxItem { Content = "Todos os gÃªneros" });
+        GenreFilter.Items.Clear(); GenreFilter.Items.Add(new ComboBoxItem { Content = "Todos os gêneros" });
         foreach (var g in library.Games.Select(g => g.Genre).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().OrderBy(s => s)) GenreFilter.Items.Add(new ComboBoxItem { Content = g });
         PlatformFilter.SelectedIndex = FindItem(PlatformFilter, oldPlatform);
         GenreFilter.SelectedIndex = FindItem(GenreFilter, oldGenre);
@@ -159,7 +159,7 @@ public partial class MainWindow : Window
         if (selectedId == null || !visibleGames.Any(g => g.Id == selectedId))
             selectedId = visibleGames.FirstOrDefault()?.Id;
         var selected = visibleGames.FirstOrDefault(g => g.Id == selectedId);
-        CountText.Text = $"{visibleGames.Count} EXIBIDOS  â€¢  {library.Games.Count} NA BIBLIOTECA  â€¢  {library.Games.Count(g => g.Favorite)} FAVORITOS";
+        CountText.Text = $"{visibleGames.Count} EXIBIDOS  •  {library.Games.Count} NA BIBLIOTECA  •  {library.Games.Count(g => g.Favorite)} FAVORITOS";
         CoverStrip.Children.Clear(); ModernGrid.Children.Clear();
         if (selected == null)
         {
@@ -174,8 +174,8 @@ public partial class MainWindow : Window
         for (int i = start; i < end; i++) CoverStrip.Children.Add(CreateCoverCard(visibleGames[i], i == center));
         foreach (var game in visibleGames) ModernGrid.Children.Add(CreateModernCard(game));
         SelectedTitle.Text = selected.Name;
-        SelectedMeta.Text = $"{selected.Platform}  â€¢  {selected.Genre}  â€¢  {(selected.Favorite ? "â˜… FAVORITO" : " ") }";
-        StatusText.Text = selected.Installed ? "Pronto para iniciar" : "Marcado como nÃ£o instalado";
+        SelectedMeta.Text = $"{selected.Platform}  •  {selected.Genre}  •  {(selected.Favorite ? "★ FAVORITO" : " ") }";
+        StatusText.Text = selected.Installed ? "Pronto para iniciar" : "Marcado como não instalado";
     }
 
     private Border CreateCoverCard(GameEntry game, bool active)
@@ -202,7 +202,7 @@ public partial class MainWindow : Window
         var labels = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(11) };
         labels.Children.Add(new TextBlock { Text = game.Platform.ToUpperInvariant(), FontSize = 9, Foreground = Brushes.LightCyan, FontWeight = FontWeights.Bold });
         labels.Children.Add(new TextBlock { Text = game.Name, FontSize = active ? 18 : 13, Foreground = Brushes.White, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, MaxHeight = 72 });
-        if (game.Favorite) labels.Children.Add(new TextBlock { Text = "â˜… FAVORITO", FontSize = 9, Foreground = Brushes.Gold, Margin = new Thickness(0,4,0,0) });
+        if (game.Favorite) labels.Children.Add(new TextBlock { Text = "★ FAVORITO", FontSize = 9, Foreground = Brushes.Gold, Margin = new Thickness(0,4,0,0) });
         grid.Children.Add(labels);
         card.Child = grid;
         card.MouseLeftButtonUp += (_, _) => { selectedId = game.Id; RenderLibrary(); };
@@ -216,7 +216,7 @@ public partial class MainWindow : Window
         if (File.Exists(game.CoverPath)) { try { grid.Children.Add(new Image { Source = LoadBitmap(game.CoverPath), Stretch = Stretch.UniformToFill }); } catch { } }
         var panel = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
         panel.Children.Add(new TextBlock { Text = game.Name, Foreground = Brushes.White, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        panel.Children.Add(new TextBlock { Text = game.Platform + "  " + (game.Favorite ? "â˜…" : ""), Foreground = Brushes.LightBlue, FontSize = 10, Margin = new Thickness(0,4,0,0) });
+        panel.Children.Add(new TextBlock { Text = game.Platform + "  " + (game.Favorite ? "★" : ""), Foreground = Brushes.LightBlue, FontSize = 10, Margin = new Thickness(0,4,0,0) });
         grid.Children.Add(new Border { Child = panel, Background = new SolidColorBrush(Color.FromArgb(210,10,14,35)), Padding = new Thickness(9), VerticalAlignment = VerticalAlignment.Bottom }); card.Child = grid;
         card.MouseLeftButtonUp += (_, _) => { selectedId = game.Id; RenderLibrary(); };
         return card;
@@ -231,7 +231,7 @@ public partial class MainWindow : Window
 
     private void AddGame_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFileDialog { Title = "Selecione o executÃ¡vel do jogo", Filter = "ExecutÃ¡veis (*.exe)|*.exe|Todos os arquivos (*.*)|*.*" };
+        var dlg = new OpenFileDialog { Title = "Selecione o executável do jogo", Filter = "Executáveis (*.exe)|*.exe|Todos os arquivos (*.*)|*.*" };
         if (dlg.ShowDialog() != true) return;
         var game = new GameEntry { Name = Path.GetFileNameWithoutExtension(dlg.FileName), Executable = dlg.FileName, WorkingDirectory = Path.GetDirectoryName(dlg.FileName) ?? "", Platform = "PC" };
         if (new GameEditorWindow(game, CoversDir).ShowDialog() == true) { library.Games.Add(game); selectedId = game.Id; SaveLibrary(); RefreshFilters(); RenderLibrary(); }
@@ -251,7 +251,7 @@ public partial class MainWindow : Window
     private void RemoveGame_Click(object sender, RoutedEventArgs e)
     {
         var game = SelectedGame(); if (game == null) return;
-        if (MessageBox.Show($"Remover {game.Name} da biblioteca? O jogo nÃ£o serÃ¡ desinstalado.", "Confirmar remoÃ§Ã£o", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show($"Remover {game.Name} da biblioteca? O jogo não serÃ¡ desinstalado.", "Confirmar remoção", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         library.Games.Remove(game); selectedId = null; SaveLibrary(); RefreshFilters(); RenderLibrary();
     }
 
@@ -267,7 +267,7 @@ public partial class MainWindow : Window
         if (game == null) return;
         if (!string.IsNullOrWhiteSpace(game.LaunchUri)) { Process.Start(new ProcessStartInfo(game.LaunchUri) { UseShellExecute = true }); game.LastPlayed = DateTime.Now; SaveLibrary(); StatusText.Text = "Jogo iniciado: " + game.Name; return; }
         if (string.IsNullOrWhiteSpace(game.Executable) || !File.Exists(game.Executable))
-        { MessageBox.Show("Este jogo nÃ£o possui um executÃ¡vel vÃ¡lido. Use EDITAR para corrigir o caminho.", "Aurora Game Hub"); return; }
+        { MessageBox.Show("Este jogo não possui um executável vÃ¡lido. Use EDITAR para corrigir o caminho.", "Aurora Game Hub"); return; }
         try
         {
             var start = new ProcessStartInfo(game.Executable) { UseShellExecute = true, WorkingDirectory = string.IsNullOrWhiteSpace(game.WorkingDirectory) ? Path.GetDirectoryName(game.Executable)! : game.WorkingDirectory, Arguments = game.Arguments };
@@ -279,7 +279,7 @@ public partial class MainWindow : Window
     private void Details_Click(object sender, RoutedEventArgs e)
     {
         var g = SelectedGame(); if (g == null) return;
-        MessageBox.Show($"{g.Name}\nPlataforma: {g.Platform}\nGÃªnero: {g.Genre}\nDesenvolvedor: {g.Developer}\nColeÃ§Ã£o: {g.Collection}\nFavorito: {g.Favorite}\nTempo registrado: {g.PlayTimeMinutes} minutos\nÃšltima execuÃ§Ã£o: {g.LastPlayed}\nExecutÃ¡vel: {g.Executable}\nArgumentos: {g.Arguments}\n\n{g.Description}", "Detalhes do jogo");
+        MessageBox.Show($"{g.Name}\nPlataforma: {g.Platform}\nGênero: {g.Genre}\nDesenvolvedor: {g.Developer}\nColeção: {g.Collection}\nFavorito: {g.Favorite}\nTempo registrado: {g.PlayTimeMinutes} minutos\nÚltima execuÃ§Ã£o: {g.LastPlayed}\nExecutÃ¡vel: {g.Executable}\nArgumentos: {g.Arguments}\n\n{g.Description}", "Detalhes do jogo");
     }
 
     private void ScanFolder_Click(object sender, RoutedEventArgs e)
@@ -297,7 +297,7 @@ public partial class MainWindow : Window
                 if (new[] { "unins", "setup", "install", "crash", "unitycrashhandler", "vc_redist" }.Any(x => name.Contains(x, StringComparison.OrdinalIgnoreCase))) continue;
                 library.Games.Add(new GameEntry { Name = name, Executable = file, WorkingDirectory = Path.GetDirectoryName(file) ?? "", Platform = "PC" }); added++;
             }
-            SaveLibrary(); RefreshFilters(); RenderLibrary(); StatusText.Text = $"{added} executÃ¡vel(is) adicionado(s). Revise os resultados.";
+            SaveLibrary(); RefreshFilters(); RenderLibrary(); StatusText.Text = $"{added} executável(is) adicionado(s). Revise os resultados.";
         }
         catch (Exception ex) { MessageBox.Show(ex.Message, "Erro ao procurar jogos"); }
     }
@@ -353,7 +353,7 @@ public partial class MainWindow : Window
         library.Settings.Fullscreen = FullscreenBox.IsChecked == true;
         SaveLibrary(); ApplyMode(); SettingsPanel.Visibility = Visibility.Collapsed;
         WindowState = library.Settings.Fullscreen ? WindowState.Maximized : WindowState.Normal;
-        StatusText.Text = "PreferÃªncias salvas";
+        StatusText.Text = "Preferências salvas";
     }
 
     private void Window_Drop(object sender, DragEventArgs e)
@@ -401,7 +401,7 @@ public sealed class GameEditorWindow : Window
     public GameEditorWindow(GameEntry entry, string coversFolder)
     {
         game = entry; coversDir = coversFolder;
-        Title = "Editar jogo â€” Aurora Game Hub"; Width = 600; Height = 690; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Title = "Editar jogo — Aurora Game Hub"; Width = 600; Height = 690; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = new SolidColorBrush(Color.FromRgb(20,28,57)); Foreground = Brushes.White; Owner = Application.Current.MainWindow;
         name.Text = game.Name; exe.Text = game.Executable; args.Text = game.Arguments; platform.Text = game.Platform;
         genre.Text = game.Genre; developer.Text = game.Developer; collection.Text = game.Collection;
@@ -415,8 +415,8 @@ public sealed class GameEditorWindow : Window
         var form = new StackPanel(); scroll.Content = form; root.Children.Add(scroll);
         form.Children.Add(new TextBlock { Text = "DADOS DO JOGO", FontSize = 21, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0,0,0,16) });
         AddField(form, "Nome", name); AddField(form, "ExecutÃ¡vel", exe, true); AddField(form, "Argumentos de inicializaÃ§Ã£o", args);
-        AddField(form, "Plataforma / loja", platform); AddField(form, "GÃªnero", genre); AddField(form, "Desenvolvedor", developer);
-        AddField(form, "ColeÃ§Ã£o", collection); AddField(form, "Caminho da capa", cover, true);
+        AddField(form, "Plataforma / loja", platform); AddField(form, "Gênero", genre); AddField(form, "Desenvolvedor", developer);
+        AddField(form, "Coleção", collection); AddField(form, "Caminho da capa", cover, true);
         AddField(form, "DescriÃ§Ã£o", description); form.Children.Add(favorite); form.Children.Add(installed);
         Content = root;
     }
@@ -432,7 +432,7 @@ public sealed class GameEditorWindow : Window
 
     private void Browse(TextBox target, bool image)
     {
-        var dlg = new OpenFileDialog { Title = image ? "Escolher imagem da capa" : "Escolher executÃ¡vel", Filter = image ? "Imagens|*.png;*.jpg;*.jpeg;*.webp;*.bmp" : "ExecutÃ¡veis|*.exe|Todos os arquivos|*.*" };
+        var dlg = new OpenFileDialog { Title = image ? "Escolher imagem da capa" : "Escolher executável", Filter = image ? "Imagens|*.png;*.jpg;*.jpeg;*.webp;*.bmp" : "Executáveis|*.exe|Todos os arquivos|*.*" };
         if (dlg.ShowDialog(this) != true) return;
         if (image)
         {
@@ -448,7 +448,7 @@ public sealed class GameEditorWindow : Window
         if (string.IsNullOrWhiteSpace(name.Text)) { MessageBox.Show(this, "Informe o nome do jogo."); return; }
         game.Name = name.Text.Trim(); game.Executable = exe.Text.Trim(); game.Arguments = args.Text.Trim();
         game.Platform = string.IsNullOrWhiteSpace(platform.Text) ? "PC" : platform.Text.Trim();
-        game.Genre = string.IsNullOrWhiteSpace(genre.Text) ? "NÃ£o definido" : genre.Text.Trim();
+        game.Genre = string.IsNullOrWhiteSpace(genre.Text) ? "Não definido" : genre.Text.Trim();
         game.Developer = developer.Text.Trim(); game.Collection = string.IsNullOrWhiteSpace(collection.Text) ? "Todos" : collection.Text.Trim();
         game.Description = description.Text; game.CoverPath = cover.Text.Trim(); game.Favorite = favorite.IsChecked == true; game.Installed = installed.IsChecked == true;
         if (File.Exists(game.Executable) && string.IsNullOrWhiteSpace(game.WorkingDirectory)) game.WorkingDirectory = Path.GetDirectoryName(game.Executable) ?? "";

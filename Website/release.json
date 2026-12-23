@@ -1,14 +1,15 @@
 ﻿{
     "name":  "Aurora Game Hub",
-    "version":  "0.4.1-alpha",
+    "version":  "0.4.2-alpha",
     "channel":  "alpha",
     "platform":  "Windows x64",
-    "download":  "downloads/AuroraGameHub-Alpha-0.4.1-Windows-x64.zip",
+    "download":  "downloads/AuroraGameHub-Alpha-0.4.2-Windows-x64.zip",
     "status":  "pre-release",
     "notes":  [
-                  "Corrigida falha de inicialização do pacote Windows",
-                  "Publicação portátil multi-arquivo para maior compatibilidade",
-                  "Biblioteca local com Coverflow Aurora e modo grade",
-                  "Importadores Steam e Epic (Epic experimental)"
+                  "Interface redesenhada em coverflow horizontal baseada na referência Aurora",
+                  "Corrigidos textos acentuados e erro de compilação XAML",
+                  "Gerenciador de emuladores RetroArch, PCSX2, RPCS3, Dolphin e PPSSPP",
+                  "Importação de ROMs e pesquisa/baixamento de capas Steam",
+                  "Importação das bibliotecas Steam e Epic"
               ]
 }
