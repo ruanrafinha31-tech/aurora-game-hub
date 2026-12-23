@@ -1,0 +1,14 @@
+{
+  "name": "Aurora Game Hub",
+  "version": "0.4.0-alpha",
+  "channel": "alpha",
+  "platform": "Windows x64",
+  "download": "downloads/AuroraGameHub-Alpha-0.4-Windows-x64.zip",
+  "status": "pre-release",
+  "notes": [
+    "Biblioteca local com Coverflow Aurora e modo grade",
+    "Cadastro, pesquisa, filtros, favoritos e backup JSON",
+    "Importador Steam por manifestos locais",
+    "Importador Epic experimental"
+  ]
+}
