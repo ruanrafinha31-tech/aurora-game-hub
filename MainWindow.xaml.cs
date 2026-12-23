@@ -8,6 +8,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
+using System.Threading.Tasks;
+using System.Windows.Media.Animation;
 
 
 namespace AuroraGameHub;
@@ -60,8 +62,8 @@ public partial class MainWindow : Window
     private List<GameEntry> visibleGames = new();
     private bool initializing;
 
-    private readonly string[] paletteA = { "#FF172653", "#FF174D32", "#FF51254F" };
-    private readonly string[] paletteB = { "#FF10152F", "#FF0D211B", "#FF251326" };
+    private readonly string[] paletteA = { "#FFE0E0E0", "#FFD4D4D4", "#FFCACACA" };
+    private readonly string[] paletteB = { "#FFBDBDBD", "#FFB3B3B3", "#FFA8A8A8" };
 
     public MainWindow()
     {
@@ -80,6 +82,32 @@ public partial class MainWindow : Window
         ApplyMode();
         RenderLibrary();
         StatusText.Text = "Biblioteca carregada";
+        _ = PlayIntroAsync();
+    }
+
+    private async Task PlayIntroAsync()
+    {
+        IntroBrand.Text = "XBOX";
+        IntroSub.Text = "ENTERTAINMENT";
+        IntroAurora.Opacity = 0;
+        IntroLoading.Text = "INICIANDO O GAME HUB";
+        IntroProgress.Value = 8;
+        await Task.Delay(700);
+        IntroBrand.Text = "AURORA";
+        IntroSub.Text = "GAME HUB";
+        IntroAurora.Opacity = 1;
+        IntroLoading.Text = "CARREGANDO SUA BIBLIOTECA";
+        IntroProgress.Value = 38;
+        await Task.Delay(450);
+        IntroProgress.Value = 72;
+        IntroLoading.Text = $"PREPARANDO {library.Games.Count} JOGOS";
+        await Task.Delay(550);
+        IntroProgress.Value = 100;
+        IntroLoading.Text = "PRONTO";
+        await Task.Delay(250);
+        var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(500));
+        fade.Completed += (_, _) => IntroOverlay.Visibility = Visibility.Collapsed;
+        IntroOverlay.BeginAnimation(OpacityProperty, fade);
     }
 
     private void LoadLibrary()
@@ -174,7 +202,7 @@ public partial class MainWindow : Window
             return;
         }
         var featured = CreateCoverCard(selected, true);
-        featured.Width = 296; featured.Height = 436; featured.Margin = new Thickness(0);
+        featured.Width = 270; featured.Height = 390; featured.Margin = new Thickness(0);
         FeaturedCoverHost.Child = featured;
         int center = visibleGames.FindIndex(g => g.Id == selectedId);
         for (int i = 0; i < visibleGames.Count; i++)
@@ -194,13 +222,13 @@ public partial class MainWindow : Window
         int accent = Math.Abs(game.Name.GetHashCode()) % paletteA.Length;
         var card = new Border
         {
-            Width = active ? 296 : 138, Height = active ? 436 : 202,
+            Width = active ? 270 : 138, Height = active ? 390 : 202,
             Margin = new Thickness(active ? 9 : 6, 0, active ? 9 : 6, 0),
             CornerRadius = new CornerRadius(5),
             BorderThickness = new Thickness(active ? 3 : 1),
-            BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(active ? "#FFE4F6FF" : "#66FFFFFF")),
+            BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(active ? "#FFB8B8B8" : "#66999999")),
             Background = new LinearGradientBrush((Color)ColorConverter.ConvertFromString(paletteA[accent]), (Color)ColorConverter.ConvertFromString(paletteB[accent]), 90),
-            Effect = active ? new DropShadowEffect { Color = Colors.Aqua, BlurRadius = 25, ShadowDepth = 0, Opacity = .65 } : null,
+            Effect = active ? new DropShadowEffect { Color = Colors.Gray, BlurRadius = 16, ShadowDepth = 0, Opacity = .65 } : null,
             Cursor = Cursors.Hand
         };
         var grid = new Grid();
@@ -208,13 +236,10 @@ public partial class MainWindow : Window
         {
             try { grid.Children.Add(new Image { Source = LoadBitmap(game.CoverPath), Stretch = Stretch.UniformToFill }); } catch { }
         }
-        var shade = new System.Windows.Shapes.Rectangle { Fill = new LinearGradientBrush(Color.FromArgb(0,0,0,0), Color.FromArgb(220,0,0,0), 90) };
-        grid.Children.Add(shade);
-        var labels = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(11) };
-        labels.Children.Add(new TextBlock { Text = game.Platform.ToUpperInvariant(), FontSize = 11, Foreground = Brushes.LightCyan, FontWeight = FontWeights.Bold });
-        labels.Children.Add(new TextBlock { Text = game.Name, FontSize = active ? 24 : 14, Foreground = Brushes.White, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, MaxHeight = 72 });
-        if (game.Favorite) labels.Children.Add(new TextBlock { Text = "★ FAVORITO", FontSize = 9, Foreground = Brushes.Gold, Margin = new Thickness(0,4,0,0) });
-        grid.Children.Add(labels);
+        if (grid.Children.Count == 0)
+        {
+            grid.Children.Add(new TextBlock { Text = "SEM CAPA", Foreground = new SolidColorBrush(Color.FromRgb(120,120,120)), FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+        }
         card.Child = grid;
         card.MouseLeftButtonUp += (_, _) => { selectedId = game.Id; RenderLibrary(); };
         return card;
