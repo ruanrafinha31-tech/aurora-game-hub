@@ -26,10 +26,10 @@
   <Style TargetType="TextBox"><Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="Foreground" Value="#262626"/><Setter Property="BorderBrush" Value="#FFB8B8B8"/><Setter Property="CaretBrush" Value="#333333"/><Setter Property="Padding" Value="12,8"/><Setter Property="FontSize" Value="15"/></Style>
  </Window.Resources>
  <Grid ClipToBounds="True">
-  <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/><RowDefinition Height="76"/><RowDefinition Height="78"/></Grid.RowDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/><RowDefinition Height="92"/><RowDefinition Height="78"/></Grid.RowDefinitions>
   <Grid>
    <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFFFFFFF"/><GradientStop Color="#FFECECEC" Offset=".62"/><GradientStop Color="#FFDCDCDC" Offset="1"/></LinearGradientBrush></Grid.Background>
-   <DockPanel Margin="34,0,36,0">
+   <DockPanel Margin="34,0,36,0" LastChildFill="False">
     <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
      <TextBlock Text="✦" FontSize="26" Foreground="#777777" Margin="0,0,12,0"/>
      <StackPanel VerticalAlignment="Center"><TextBlock Text="AURORA GAME HUB" FontSize="17" FontWeight="Bold" Foreground="#292929"/><TextBlock Text="SUA BIBLIOTECA DE JOGOS" FontSize="9" Foreground="#777777"/></StackPanel>
@@ -67,18 +67,28 @@
      <ComboBox x:Name="PlatformFilter" Style="{StaticResource FilterBox}" SelectionChanged="Filter_Changed"><ComboBoxItem Content="Todas plataformas" IsSelected="True"/></ComboBox>
      <ComboBox x:Name="GenreFilter" Style="{StaticResource FilterBox}" SelectionChanged="Filter_Changed"><ComboBoxItem Content="Todos os gêneros" IsSelected="True"/></ComboBox>
      <ComboBox x:Name="SortBox" Style="{StaticResource FilterBox}" SelectionChanged="Filter_Changed"><ComboBoxItem Content="Nome A-Z" IsSelected="True"/><ComboBoxItem Content="Nome Z-A"/><ComboBoxItem Content="Mais recentes"/><ComboBoxItem Content="Favoritos primeiro"/></ComboBox>
-     <Button Style="{StaticResource CommandButton}" Foreground="White" Content="STEAM" Click="ImportSteam_Click"/><Button Style="{StaticResource CommandButton}" Foreground="White" Content="EPIC" Click="ImportEpic_Click"/><Button Style="{StaticResource CommandButton}" Foreground="White" Content="EMULADORES" Click="Emulators_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="White" Content="IMPORTAR ROMS" Click="ImportRoms_Click"/>
+     <Button Style="{StaticResource CommandButton}" Foreground="#444444" Content="STEAM" Click="ImportSteam_Click"/><Button Style="{StaticResource CommandButton}" Foreground="#444444" Content="EPIC" Click="ImportEpic_Click"/><Button Style="{StaticResource CommandButton}" Foreground="#444444" Content="EMULADORES" Click="Emulators_Click"/>
+     <Button Style="{StaticResource CommandButton}" Foreground="#444444" Content="IMPORTAR ROMS" Click="ImportRoms_Click"/>
     </StackPanel>
-    <Grid>
-     <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="190"/></Grid.RowDefinitions>
-     <Border x:Name="FeaturedCoverHost" Grid.Row="0" Width="270" Height="390" Margin="0,4,0,12" CornerRadius="2" BorderBrush="#FFBDBDBD" BorderThickness="1" Background="#FFE4E4E4" HorizontalAlignment="Left" VerticalAlignment="Center" Effect="{x:Null}"/>
-     <StackPanel Grid.Row="1" VerticalAlignment="Bottom" Margin="0,0,0,2">
-      <TextBlock Text="BIBLIOTECA DE JOGOS" FontSize="11" FontWeight="Bold" Foreground="#777777" Margin="0,0,0,5"/>
-      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Padding="0,5,0,5">
-       <StackPanel x:Name="CoverStrip" Orientation="Horizontal" VerticalAlignment="Bottom"/>
-      </ScrollViewer>
-      <TextBlock x:Name="CountText" Text="0 EXIBIDOS" Foreground="#777777" FontSize="11" Margin="0,3,0,0"/>
+    <Grid VerticalAlignment="Stretch">
+     <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Grid.Row="0" Background="#12FFFFFF" BorderBrush="#18FFFFFF" BorderThickness="1" CornerRadius="18" Margin="18,8,18,10">
+      <Grid>
+       <Grid.Background><RadialGradientBrush Center=".5,.42" RadiusX=".78" RadiusY=".9"><GradientStop Color="#FFFFFFFF" Offset="0"/><GradientStop Color="#FFE7E9EC" Offset=".62"/><GradientStop Color="#FFD0D3D8" Offset="1"/></RadialGradientBrush></Grid.Background>
+       <Ellipse Width="760" Height="340" Fill="#55FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"><Ellipse.Effect><BlurEffect Radius="75"/></Ellipse.Effect></Ellipse>
+       <Ellipse Width="560" Height="210" Fill="#24A7B8C9" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16" IsHitTestVisible="False"><Ellipse.Effect><BlurEffect Radius="65"/></Ellipse.Effect></Ellipse>
+       <Path Stroke="#28FFFFFF" StrokeThickness="92" Opacity=".8" Data="M -80,270 C 180,80 360,90 560,230 S 920,370 1160,170 S 1460,60 1570,190"><Path.Effect><BlurEffect Radius="46"/></Path.Effect></Path>
+       <Path Stroke="#249DA6B0" StrokeThickness="58" Opacity=".32" Data="M -90,80 C 150,250 390,285 620,135 S 1010,20 1210,190 S 1460,300 1580,145"><Path.Effect><BlurEffect Radius="36"/></Path.Effect></Path>
+       <Path Stroke="#18FFFFFF" StrokeThickness="18" Opacity=".9" Data="M -60,300 C 190,115 380,120 580,255 S 920,390 1160,190 S 1450,85 1580,215"><Path.Effect><BlurEffect Radius="22"/></Path.Effect></Path>
+       <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" VerticalAlignment="Center" HorizontalContentAlignment="Center" Padding="24,28">
+        <StackPanel x:Name="CoverStrip" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </ScrollViewer>
+      </Grid>
+     </Border>
+     <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,12">
+      <TextBlock x:Name="CoverGameTitle" Text="SELECIONE UM JOGO" Visibility="Collapsed"/>
+      <TextBlock x:Name="CoverGameMeta" Text="AURORA GAME HUB" Visibility="Collapsed"/>
+      <TextBlock x:Name="CountText" Text="0 EXIBIDOS" Foreground="#FF737982" FontSize="11" Margin="0,5,0,0" TextAlignment="Center"/>
      </StackPanel>
     </Grid>
    </DockPanel>
@@ -87,27 +97,24 @@
   <Border Grid.Row="2" Background="#FF242424" BorderBrush="#FF444444" BorderThickness="0,1,0,1" Padding="30,8">
    <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-     <TextBlock x:Name="SelectedTitle" Text="AURORA GAME HUB" FontSize="24" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
-     <TextBlock x:Name="SelectedMeta" Text="Selecione um jogo" FontSize="12" Foreground="#FFD0D0D0"/>
+    <StackPanel Grid.Column="0" Grid.ColumnSpan="3" VerticalAlignment="Center" HorizontalAlignment="Center">
+     <TextBlock x:Name="SelectedTitle" Text="AURORA GAME HUB" FontSize="27" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" TextAlignment="Center" HorizontalAlignment="Center"/>
+     <TextBlock x:Name="SelectedMeta" Text="Selecione um jogo" FontSize="12" Foreground="#FFD0D0D0" TextAlignment="Center" HorizontalAlignment="Center"/>
     </StackPanel>
-    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-     <TextBlock x:Name="BandStats" Text="0 EXIBIDOS   •   0 NA BIBLIOTECA   •   0 FAVORITOS" FontSize="17" FontWeight="SemiBold" Foreground="#FFFFFFFF" VerticalAlignment="Center"/>
-    </StackPanel>
-    <TextBlock x:Name="StatusText" Grid.Column="2" Text="Pronto" Foreground="#FFD0D0D0" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
+    <TextBlock x:Name="BandStats" Visibility="Collapsed" Text="0 EXIBIDOS   •   0 NA BIBLIOTECA   •   0 FAVORITOS"/>
+    <TextBlock x:Name="StatusText" Grid.Column="2" Visibility="Collapsed" Text="Pronto" Foreground="#FFD0D0D0" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
    </Grid>
   </Border>
   <Border Grid.Row="3" Background="#FFFFFFFF" BorderBrush="#FFD0D0D0" BorderThickness="0,1,0,0" Padding="18,8">
    <DockPanel LastChildFill="True">
     <TextBlock x:Name="FooterHint" DockPanel.Dock="Right" Text="AURORA  •  WINDOWS" Foreground="#727989" FontSize="11" VerticalAlignment="Center" Margin="18,0"/>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-     <Button Style="{StaticResource CommandButton}" Foreground="#259A78" Content="Ⓐ  INICIAR" Click="Launch_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="#BA4E5B" Content="Ⓑ  VISUALIZAR" Click="Details_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="#287FAE" Content="ⓧ  ADICIONAR JOGO" Click="AddGame_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="#B48322" Content="Ⓨ  CAPAS" Click="CoverSearch_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="#535B6B" Content="◉  BUSCAR PASTA" Click="ScanFolder_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="#535B6B" Content="★  FAVORITO" Click="Favorite_Click"/>
-     <Button Style="{StaticResource CommandButton}" Foreground="#535B6B" Content="⇧  EXPORTAR" Click="Export_Click"/>
+     <Button Style="{StaticResource CommandButton}" Foreground="#3B987D" Click="Launch_Click"><StackPanel Orientation="Horizontal"><Border Width="23" Height="23" CornerRadius="12" Background="#3B987D" Margin="0,0,8,0"><TextBlock Text="A" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="INICIAR" VerticalAlignment="Center"/></StackPanel></Button>
+     <Button Style="{StaticResource CommandButton}" Foreground="#B85B63" Click="Details_Click"><StackPanel Orientation="Horizontal"><Border Width="23" Height="23" CornerRadius="12" Background="#B85B63" Margin="0,0,8,0"><TextBlock Text="B" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="VISUALIZAR" VerticalAlignment="Center"/></StackPanel></Button>
+     <Button Style="{StaticResource CommandButton}" Foreground="#3485B4" Click="QuickBrowse_Click"><StackPanel Orientation="Horizontal"><Border Width="23" Height="23" CornerRadius="12" Background="#3485B4" Margin="0,0,8,0"><TextBlock Text="X" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="BUSCA RÁPIDA" VerticalAlignment="Center"/></StackPanel></Button>
+     <Button Style="{StaticResource CommandButton}" Foreground="#B38A36" Click="Details_Click"><StackPanel Orientation="Horizontal"><Border Width="23" Height="23" CornerRadius="12" Background="#B38A36" Margin="0,0,8,0"><TextBlock Text="Y" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="DETALHES" VerticalAlignment="Center"/></StackPanel></Button>
+     <Button Style="{StaticResource CommandButton}" Foreground="#535B6B" Click="Favorite_Click"><TextBlock Text="★  FAVORITO" VerticalAlignment="Center"/></Button>
+     <Button Style="{StaticResource CommandButton}" Foreground="#535B6B" Click="Settings_Click"><TextBlock Text="⚙  CONFIGURAÇÕES" VerticalAlignment="Center"/></Button>
     </StackPanel>
    </DockPanel>
   </Border>

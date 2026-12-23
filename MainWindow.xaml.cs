@@ -192,25 +192,36 @@ public partial class MainWindow : Window
         CountText.Text = $"{visibleGames.Count} EXIBIDOS";
         LibraryStats.Text = $"{library.Games.Count} JOGOS  •  {favoriteCount} FAVORITOS";
         BandStats.Text = $"{visibleGames.Count} EXIBIDOS   •   {library.Games.Count} NA BIBLIOTECA   •   {favoriteCount} FAVORITOS";
-        CoverStrip.Children.Clear(); ModernGrid.Children.Clear(); FeaturedCoverHost.Child = null;
+        CoverStrip.Children.Clear(); ModernGrid.Children.Clear();
         if (selected == null)
         {
-            SelectedTitle.Text = visibleGames.Count == 0 ? "Sua biblioteca está vazia" : "Nenhum jogo encontrado";
+            SelectedTitle.Text = visibleGames.Count == 0 ? "SUA BIBLIOTECA ESTÁ VAZIA" : "NENHUM JOGO ENCONTRADO";
+            CoverGameTitle.Text = "ADICIONE SEU PRIMEIRO JOGO";
+            CoverGameMeta.Text = "A • INICIAR     B • VISUALIZAR     X • BUSCA RÁPIDA     Y • DETALHES";
             SelectedMeta.Text = "Use ADICIONAR JOGO para cadastrar um título ou arraste um executável para esta janela.";
             FooterHint.Text = "AURORA  •  ADICIONE SEU PRIMEIRO JOGO";
             StatusText.Text = "Nenhum resultado";
             return;
         }
-        var featured = CreateCoverCard(selected, true);
-        featured.Width = 270; featured.Height = 390; featured.Margin = new Thickness(0);
-        FeaturedCoverHost.Child = featured;
         int center = visibleGames.FindIndex(g => g.Id == selectedId);
-        for (int i = 0; i < visibleGames.Count; i++)
+        for (int offset = -4; offset <= 4; offset++)
         {
-            if (i == center) continue;
-            CoverStrip.Children.Add(CreateCoverCard(visibleGames[i], false));
+            int index = center + offset;
+            if (index < 0 || index >= visibleGames.Count)
+            {
+                CoverStrip.Children.Add(new Border { Width = 132, Height = 192, Opacity = 0, IsHitTestVisible = false });
+                continue;
+            }
+            bool active = offset == 0;
+            var card = CreateCoverCard(visibleGames[index], active);
+            card.Width = active ? 204 : 132;
+            card.Height = active ? 294 : 192;
+            card.Margin = new Thickness(active ? 5 : 3, 0, active ? 5 : 3, 0);
+            CoverStrip.Children.Add(card);
         }
         foreach (var game in visibleGames) ModernGrid.Children.Add(CreateModernCard(game));
+        CoverGameTitle.Text = selected.Name;
+        CoverGameMeta.Text = $"{selected.Platform.ToUpperInvariant()}   •   {(string.IsNullOrWhiteSpace(selected.Genre) ? "GAME LIBRARY" : selected.Genre.ToUpperInvariant())}";
         SelectedTitle.Text = selected.Name;
         string genre = string.IsNullOrWhiteSpace(selected.Genre) || selected.Genre.Equals("Não definido", StringComparison.OrdinalIgnoreCase) ? "" : "  •  " + selected.Genre;
         SelectedMeta.Text = selected.Platform + genre + (selected.Favorite ? "  •  ★ FAVORITO" : "");
@@ -222,7 +233,7 @@ public partial class MainWindow : Window
         int accent = Math.Abs(game.Name.GetHashCode()) % paletteA.Length;
         var card = new Border
         {
-            Width = active ? 270 : 138, Height = active ? 390 : 202,
+            Width = active ? 204 : 132, Height = active ? 294 : 192,
             Margin = new Thickness(active ? 9 : 6, 0, active ? 9 : 6, 0),
             CornerRadius = new CornerRadius(5),
             BorderThickness = new Thickness(active ? 3 : 1),
@@ -362,6 +373,7 @@ public partial class MainWindow : Window
     }
 
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) { if (IsInitialized) RenderLibrary(); }
+    private void QuickBrowse_Click(object sender, RoutedEventArgs e) { SearchBox.Focus(); SearchBox.SelectAll(); }
     private void Filter_Changed(object sender, SelectionChangedEventArgs e) { if (IsInitialized && !initializing) RenderLibrary(); }
     private void Previous_Click(object sender, RoutedEventArgs e) => MoveSelection(-1);
     private void Next_Click(object sender, RoutedEventArgs e) => MoveSelection(1);

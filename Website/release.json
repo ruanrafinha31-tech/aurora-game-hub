@@ -1,14 +1,15 @@
 ﻿{
     "name":  "Aurora Game Hub",
-    "version":  "0.4.4-alpha",
+    "version":  "0.4.5-alpha",
     "channel":  "alpha",
     "platform":  "Windows x64",
-    "download":  "downloads/AuroraGameHub-Alpha-0.4.4-Windows-x64.zip",
+    "download":  "downloads/AuroraGameHub-Alpha-0.4.5-Windows-x64.zip",
     "status":  "pre-release",
     "notes":  [
-                  "Tema Aurora claro em branco e cinza",
-                  "Abertura animada Xbox \u003e Aurora \u003e carregamento da biblioteca",
-                  "Capa principal isolada e miniaturas em faixa horizontal abaixo",
-                  "Nome do jogo exibido na faixa escura inferior, sem texto sobre a capa"
+                  "CoverFlow centralizado com jogo selecionado em destaque",
+                  "Fundo claro com ondas suaves em branco e cinza",
+                  "Nome do jogo centralizado e ampliado na faixa preta",
+                  "Comandos de controle A/B/X/Y coloridos na barra inferior",
+                  "Correção de capa ausente para Far Cry 3 na biblioteca local"
               ]
 }
