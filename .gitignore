@@ -5,3 +5,5 @@ obj/
 *.suo
 *.zip
 !Website/downloads/*.zip
+
+dist/

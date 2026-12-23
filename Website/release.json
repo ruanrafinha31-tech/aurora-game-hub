@@ -1,14 +1,14 @@
-{
-  "name": "Aurora Game Hub",
-  "version": "0.4.0-alpha",
-  "channel": "alpha",
-  "platform": "Windows x64",
-  "download": "downloads/AuroraGameHub-Alpha-0.4-Windows-x64.zip",
-  "status": "pre-release",
-  "notes": [
-    "Biblioteca local com Coverflow Aurora e modo grade",
-    "Cadastro, pesquisa, filtros, favoritos e backup JSON",
-    "Importador Steam por manifestos locais",
-    "Importador Epic experimental"
-  ]
+﻿{
+    "name":  "Aurora Game Hub",
+    "version":  "0.4.1-alpha",
+    "channel":  "alpha",
+    "platform":  "Windows x64",
+    "download":  "downloads/AuroraGameHub-Alpha-0.4.1-Windows-x64.zip",
+    "status":  "pre-release",
+    "notes":  [
+                  "Corrigida falha de inicialização do pacote Windows",
+                  "Publicação portátil multi-arquivo para maior compatibilidade",
+                  "Biblioteca local com Coverflow Aurora e modo grade",
+                  "Importadores Steam e Epic (Epic experimental)"
+              ]
 }
