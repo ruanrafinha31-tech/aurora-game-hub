@@ -12,6 +12,7 @@ namespace AuroraGameHub;
 
 public partial class MainWindow
 {
+    private bool favoritesOnly;
     private string EmulatorConfigFile => Path.Combine(dataDir, "emulators.json");
     private sealed class EmulatorConfig
     {
@@ -24,6 +25,7 @@ public partial class MainWindow
 
     private void LibraryNav_Click(object sender, RoutedEventArgs e)
     {
+        favoritesOnly = false;
         SearchBox.Text = "";
         PlatformFilter.SelectedIndex = 0;
         GenreFilter.SelectedIndex = 0;
@@ -33,6 +35,7 @@ public partial class MainWindow
 
     private void FavoritesNav_Click(object sender, RoutedEventArgs e)
     {
+        favoritesOnly = true;
         SearchBox.Text = "";
         SortBox.SelectedIndex = 3;
         StatusText.Text = "Favoritos primeiro — use o filtro de ordenação";
@@ -112,7 +115,7 @@ public partial class MainWindow
         var game = SelectedGame();
         if (game == null) { MessageBox.Show(this, "Selecione um jogo na biblioteca primeiro."); return; }
         var query = new TextBox { Text = game.Name, Height = 34, Margin = new Thickness(0, 10, 0, 10), Padding = new Thickness(8) };
-        var results = new ListBox { Height = 270, DisplayMemberPath = "Name", Background = new SolidColorBrush(Color.FromRgb(18, 27, 53)), Foreground = Brushes.White };
+        var results = new ListBox { Height = 270, DisplayMemberPath = "Name", SelectedValuePath = "Id", Background = new SolidColorBrush(Color.FromRgb(18, 27, 53)), Foreground = Brushes.White };
         var status = new TextBlock { Text = "Pesquise o título na base da Steam para localizar artes.", Foreground = Brushes.LightSkyBlue, Margin = new Thickness(0, 8, 0, 10) };
         var search = new Button { Content = "PESQUISAR", Padding = new Thickness(12, 8, 12, 8) };
         var download = new Button { Content = "BAIXAR E APLICAR CAPA", Padding = new Thickness(12, 8, 12, 8), Margin = new Thickness(8, 0, 0, 0) };

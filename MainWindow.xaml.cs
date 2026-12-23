@@ -118,6 +118,7 @@ public partial class MainWindow : Window
     private List<GameEntry> GetFilteredGames()
     {
         IEnumerable<GameEntry> q = library.Games;
+        if (favoritesOnly) q = q.Where(g => g.Favorite);
         string search = SearchBox.Text.Trim();
         if (search.Length > 0) q = q.Where(g => g.Name.Contains(search, StringComparison.OrdinalIgnoreCase) || g.Platform.Contains(search, StringComparison.OrdinalIgnoreCase) || g.Genre.Contains(search, StringComparison.OrdinalIgnoreCase) || g.Developer.Contains(search, StringComparison.OrdinalIgnoreCase));
         string platform = (PlatformFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Todas plataformas";

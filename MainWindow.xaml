@@ -41,7 +41,7 @@
      <ComboBox x:Name="SortBox" Style="{StaticResource FilterBox}" SelectionChanged="Filter_Changed"><ComboBoxItem Content="Nome A-Z" IsSelected="True"/><ComboBoxItem Content="Nome Z-A"/><ComboBoxItem Content="Mais recentes"/><ComboBoxItem Content="Favoritos primeiro"/></ComboBox>
     </StackPanel>
     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-     <Button Style="{StaticResource CommandButton}" Content="STEAM" Click="ImportSteam_Click"/><Button Style="{StaticResource CommandButton}" Content="EPIC" Click="ImportEpic_Click"/><Button Style="{StaticResource CommandButton}" Content="EMULADORES" Click="Emulators_Click"/>
+     <Button Style="{StaticResource CommandButton}" Content="STEAM" Click="ImportSteam_Click"/><Button Style="{StaticResource CommandButton}" Content="EPIC" Click="ImportEpic_Click"/><Button Style="{StaticResource CommandButton}" Content="FAVORITOS" Click="FavoritesNav_Click"/><Button Style="{StaticResource CommandButton}" Content="TODOS" Click="LibraryNav_Click"/><Button Style="{StaticResource CommandButton}" Content="EMULADORES" Click="Emulators_Click"/>
      <Button Style="{StaticResource CommandButton}" Content="IMPORTAR ROMS" Click="ImportRoms_Click"/>
      <Button Style="{StaticResource CommandButton}" Content="CONFIGURAÇÕES" Click="Settings_Click"/>
     </StackPanel>
